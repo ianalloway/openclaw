@@ -1,5 +1,4 @@
 import {
-  createEffect,
   untrack,
   Loading,
   Show,
@@ -226,26 +225,10 @@ function ChatThreadContent(
   let stopSelectionGesture: (() => void) | undefined;
   const historyIntent = (event: Event) => input.props.onHistoryIntent?.(event);
   const paneId = createMemo(() => input.props.paneId);
-  createEffect(
-    () => [root(), paneId()] as const,
-    ([element, id]) => {
-      const unregister = element && registerTranscriptElement(id, element);
-      const searchState = getTranscriptState(id).search;
-      let query = searchState.snapshot.query.trim();
-      const stopSearch = searchState.subscribe(() => {
-        const nextQuery = searchState.snapshot.query.trim();
-        if (nextQuery && nextQuery !== query) {
-          // A live reply remains below the matches; end-follow must not hide them.
-          input.transcript.scrollToOffset(0);
-        }
-        query = nextQuery;
-      });
-      return () => {
-        stopSearch();
-        unregister?.();
-      };
-    },
-  );
+  const transcriptMount = createMemo(() => {
+    const element = root();
+    return element ? { element, paneId: paneId() } : null;
+  });
   const search = createMemo(() =>
     projectOwner(getTranscriptState(paneId()).search, (owner) => owner.snapshot, Object.is),
   );
@@ -402,6 +385,28 @@ function ChatThreadContent(
   });
   return (
     <>
+      <Show when={transcriptMount()} keyed>
+        {({ element, paneId: mountedPane }) => {
+          onSettled(() => {
+            const unregister = registerTranscriptElement(mountedPane, element);
+            const searchState = getTranscriptState(mountedPane).search;
+            let query = searchState.snapshot.query.trim();
+            const stopSearch = searchState.subscribe(() => {
+              const nextQuery = searchState.snapshot.query.trim();
+              if (nextQuery && nextQuery !== query) {
+                // Keep live replies below the current search matches.
+                input.transcript.scrollToOffset(0);
+              }
+              query = nextQuery;
+            });
+            return () => {
+              stopSearch();
+              unregister();
+            };
+          });
+          return null;
+        }}
+      </Show>
       <Show when={input.presented && root()}>
         {(element) => {
           onSettled(() => {
