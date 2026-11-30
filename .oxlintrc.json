@@ -423,6 +423,36 @@
       }
     },
     {
+      "files": ["ui/src/components/sidebar-session-window.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["subscribeScroll","registerWindow"] }]
+      }
+    },
+    {
+      "files": ["ui/src/components/solid/mcp-app-context-strip.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["subscribeEvents"] }]
+      }
+    },
+    {
+      "files": ["ui/src/pages/chat/chat-outbox-recovery.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["attachmentAdmissionRef","attachmentContextCopyRef","elementRef","liveValue","merge","messageOverflowRef","projectProgressCard","waitForSolid","subscribe"] }]
+      }
+    },
+    {
+      "files": ["ui/src/pages/chat/components/chat-summary-automations.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["attachmentAdmissionRef","attachmentContextCopyRef","elementRef","liveValue","merge","messageOverflowRef","projectProgressCard","waitForSolid","subscribe","subscribeEvents"] }]
+      }
+    },
+    {
+      "files": ["ui/src/pages/chat/components/chat-sidebar-region-divider.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["attachmentAdmissionRef","attachmentContextCopyRef","elementRef","liveValue","merge","messageOverflowRef","projectProgressCard","waitForSolid","scheduleLayout"] }]
+      }
+    },
+    {
       "files": [
         "ui/**/*.{ts,tsx}",
         "extensions/*/browser/**/*.{ts,tsx}",
