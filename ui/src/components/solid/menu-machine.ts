@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, onSettled } from "solid-js";
+import { untrack, createEffect, createMemo, createSignal, onSettled } from "solid-js";
 import {
   isStaleChunkImportError,
   retryControlUiImport,
@@ -17,20 +17,22 @@ export type { MenuNavigationOptions } from "./menu-runtime.ts";
 export type MenuControls = {
   readonly elements: ReadonlySet<HTMLElement>;
   ref(this: void): (element: HTMLElement) => void;
+  register(element: HTMLElement): () => void;
 };
 
 /** One tree's controls or items, registered by their rendering owners. */
 export function createMenuControls(): MenuControls {
   const elements = new Set<HTMLElement>();
-  return {
-    elements,
-    ref() {
-      return elementRef((element: HTMLElement) => {
-        elements.add(element);
-        return () => elements.delete(element);
-      });
-    },
+  const register = (element: HTMLElement) => {
+    elements.add(element);
+    return () => elements.delete(element);
   };
+  return { elements, register, ref: () => elementRef(register) };
+}
+
+/** Bind at DOM mount, where the rendering owner supplies the current menu. */
+export function createMenuControlRef(controls: () => MenuControls | undefined) {
+  return elementRef((element: HTMLElement) => controls()?.register(element));
 }
 
 export type MenuBinding = {
@@ -174,14 +176,16 @@ export function useMenuMachine(
   };
   onSettled(() => {
     mounted = true;
-    const stopOpen = overlay.subscribe((open) => {
-      notify();
-      if (open) {
-        void load();
-      } else {
-        pending = [];
-      }
-    });
+    const stopOpen = overlay.subscribe((open) =>
+      untrack(() => {
+        notify();
+        if (open) {
+          void load();
+        } else {
+          pending = [];
+        }
+      }),
+    );
     if (overlay.open || parentRuntime()) {
       void load();
     }

@@ -295,6 +295,164 @@
       }
     },
     {
+      "files": ["ui/src/pages/chat/**/*.tsx"],
+      // These chat adapters retain accessors for effects, DOM refs, or a later assertion.
+      "rules": {
+        "solid/reactivity": ["warn", {
+          "customReactiveFunctions": [
+            "attachmentAdmissionRef",
+            "attachmentContextCopyRef",
+            "elementRef",
+            "liveValue",
+            "merge",
+            "messageOverflowRef",
+            "projectProgressCard",
+            "waitForSolid"
+          ]
+        }]
+      }
+    },
+    {
+      "files": [
+        "extensions/workboard/browser/pages/workboard/view-inline-properties.tsx",
+        "ui/src/components/select-picker-view.tsx",
+        "ui/src/components/sidebar-attention.tsx",
+        "ui/src/pages/cloud-workers/cloud-worker-environments.tsx",
+        "ui/src/pages/skills/view.tsx"
+      ],
+      // Native microtasks run after the current reactive scope and sample live state once.
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["queueMicrotask"] }]
+      }
+    },
+    // These callbacks read state at event delivery or when their owner requests it.
+    {
+      "files": [
+        "ui/src/components/app-sidebar-rail.tsx",
+        "ui/src/components/app-sidebar-session-catalog-render.tsx",
+        "ui/src/pages/sessions/session-row.tsx"
+      ],
+      "rules": {
+        "solid/reactivity": [
+          "warn",
+          {
+            "customReactiveFunctions": [
+              "handleContextMenuEvent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "ui/src/pages/activity/current-work-view.tsx",
+        "ui/src/pages/meetings/view.tsx"
+      ],
+      "rules": {
+        "solid/reactivity": [
+          "warn",
+          {
+            "customReactiveFunctions": [
+              "handleNavigationClick"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "ui/src/components/browser/browser-panel-toolbar.tsx"
+      ],
+      "rules": {
+        "solid/reactivity": [
+          "warn",
+          {
+            "customReactiveFunctions": [
+              "copyToClipboard"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "ui/src/pages/config/talk-device.tsx"
+      ],
+      "rules": {
+        "solid/reactivity": [
+          "warn",
+          {
+            "customReactiveFunctions": [
+              "voiceControlErrorFallback"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "ui/src/pages/cron/view-runs.tsx"
+      ],
+      "rules": {
+        "solid/reactivity": [
+          "warn",
+          {
+            "customReactiveFunctions": [
+              "onRunMount"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["ui/src/app/app-shell-loader.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["lazy"] }]
+      }
+    },
+    {
+      "files": ["ui/src/pages/chat/components/chat-forwarded-attribution.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["attachmentAdmissionRef", "attachmentContextCopyRef", "elementRef", "liveValue", "merge", "messageOverflowRef", "projectProgressCard", "waitForSolid", "sessionTitleRefs"] }]
+      }
+    },
+    {
+      "files": ["ui/src/pages/chat/components/file-draft-recovery-dialog-view.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["attachmentAdmissionRef", "attachmentContextCopyRef", "elementRef", "liveValue", "merge", "messageOverflowRef", "projectProgressCard", "waitForSolid", "copyToClipboard"] }]
+      }
+    },
+    {
+      "files": ["ui/src/components/sidebar-session-window.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["subscribeScroll","registerWindow"] }]
+      }
+    },
+    {
+      "files": ["ui/src/components/solid/mcp-app-context-strip.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["subscribeEvents"] }]
+      }
+    },
+    {
+      "files": ["ui/src/pages/chat/chat-outbox-recovery.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["attachmentAdmissionRef","attachmentContextCopyRef","elementRef","liveValue","merge","messageOverflowRef","projectProgressCard","waitForSolid","subscribe"] }]
+      }
+    },
+    {
+      "files": ["ui/src/pages/chat/components/chat-summary-automations.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["attachmentAdmissionRef","attachmentContextCopyRef","elementRef","liveValue","merge","messageOverflowRef","projectProgressCard","waitForSolid","subscribe","subscribeEvents"] }]
+      }
+    },
+    {
+      "files": ["ui/src/pages/chat/components/chat-sidebar-region-divider.tsx"],
+      "rules": {
+        "solid/reactivity": ["warn", { "customReactiveFunctions": ["attachmentAdmissionRef","attachmentContextCopyRef","elementRef","liveValue","merge","messageOverflowRef","projectProgressCard","waitForSolid","scheduleLayout"] }]
+      }
+    },
+    {
       "files": [
         "ui/**/*.{ts,tsx}",
         "extensions/*/browser/**/*.{ts,tsx}",

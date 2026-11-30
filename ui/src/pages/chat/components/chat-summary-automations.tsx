@@ -1,5 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import {
+  untrack,
   Errored,
   For,
   Loading,
@@ -132,12 +133,15 @@ export function createSessionAutomationInventory(
         : undefined;
     next.cronJobsSortBy = "name";
     next.canRefresh = () =>
-      cron === next &&
-      visible() &&
-      Boolean(next.cronSessionFilter) &&
-      canCallGatewayMethod(source?.snapshot, "cron.list", "operator.read", {
-        requireAdvertisement: false,
-      });
+      untrack(
+        () =>
+          cron === next &&
+          visible() &&
+          Boolean(next.cronSessionFilter) &&
+          canCallGatewayMethod(source?.snapshot, "cron.list", "operator.read", {
+            requireAdvertisement: false,
+          }),
+      );
     const nextPresentationScope = source ? gatewayPresentationScope(source).key : 0;
     if (
       retain &&
