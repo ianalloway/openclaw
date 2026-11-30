@@ -172,6 +172,7 @@ export function ChatHeaderSessionMenuContent(inputs: HeaderMenuContentProps) {
       return inputs.controls.elements;
     },
     ref: () => inputs.controls.ref(),
+    register: (element) => inputs.controls.register(element),
   };
   const presented = () => inputs.presented;
   const onAction = (action: HeaderMenuAction) => {

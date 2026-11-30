@@ -1,14 +1,5 @@
 import { dynamic } from "@solidjs/web";
-import {
-  untrack,
-  Errored,
-  For,
-  createDeferred,
-  createMemo,
-  isPending,
-  latest,
-  Loading,
-} from "solid-js";
+import { Errored, For, createDeferred, createMemo, isPending, latest, Loading } from "solid-js";
 import type { GatewaySessionRow, SessionsListResult } from "../../api/types.ts";
 import type { ApplicationContext } from "../../app/context.ts";
 import { SettingsStatus } from "../../components/solid/settings-ui.tsx";
@@ -64,9 +55,7 @@ function CurrentSession(props: { owner: CurrentWorkProps; row: GatewaySessionRow
       onClick={
         target()
           ? (event: MouseEvent) =>
-              handleNavigationClick(event, () =>
-                untrack(() => props.owner.navigate(face(), target()!.options)),
-              )
+              handleNavigationClick(event, () => props.owner.navigate(face(), target()!.options))
           : undefined
       }
     >

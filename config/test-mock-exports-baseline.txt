@@ -5911,7 +5911,6 @@
 ["src/wizard/setup.default-agent.test.ts","./setup.app-recommendations.js","acc90fe7227842dba55e908764d11f8dfd49b4650380cefb0c0efcb8c08a3e7d",1]
 ["src/wizard/setup.default-agent.test.ts","./setup.migration-import.js","31ccaf428c22769fb61c359eaed219bbfa4eba29317cebb85d7f016b82cf6e19",1]
 ["src/wizard/setup.default-agent.test.ts","./setup.official-plugins.js","53abeaf8857a18e6f3fe10721df5db603ab12e9c5778acf8b43f77452a18e39e",1]
-["src/wizard/setup.default-agent.test.ts","./setup.secret-input.js","1efc5c71c49d0c4cfe6ab3c302c6bb68c031ff0ad92468568b4d9e448f3b4cde",1]
 ["src/wizard/setup.default-agent.test.ts","./setup.workspace.js","c26c5debcd1b7d578d0be8de38e3c2ed9ac1e4931698473a7e85221589b77c29",1]
 ["src/wizard/setup.finalize.test.ts","../../packages/terminal-core/src/restore.js","fb6a1a7a2bbb8e1f5f2ece2bc2dfb52c7bc3f24b1fd3e1a1bffe321c18c39577",1]
 ["src/wizard/setup.finalize.test.ts","../agents/prepared-model-catalog.js","c98fe6061e4174019ffccaf927bcdf2a965c19e8dcf7d2d08a3008ffcdcfb4b9",1]

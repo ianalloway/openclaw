@@ -1,5 +1,5 @@
 import type { JSX } from "@solidjs/web";
-import { For, Show, createMemo, useContext } from "solid-js";
+import { For, Show, createMemo, onCleanup, useContext } from "solid-js";
 import { registerChatComposerEnglish } from "../../../i18n/locales/en-chat-composer.ts";
 import { registerChatMediaEnglish } from "../../../i18n/locales/en-chat-media.ts";
 import { isInlineImageSource } from "../../../lib/chat/message-extract.ts";
@@ -144,13 +144,19 @@ export function MessageImages(props: MessageImagesProps): JSX.Element {
   );
 }
 
+function createOwnedMessageImage(props: MessageImageProps) {
+  const view = createMessageImagePresentation(props);
+  onCleanup(view.dispose);
+  return view;
+}
+
 function MessageImage(props: MessageImageProps): JSX.Element {
   const presented = useContext(ContentPresentation);
   // Inline bytes have no remote resource custody and can retain decoded pixels while parked.
   return (
     <Show when={presented() || isInlineImageSource(props.image.url)}>
       {(_presented) => {
-        const view = createMessageImagePresentation(props);
+        const view = createOwnedMessageImage(props);
         return (
           <Show when={view.model().key} keyed>
             {(_key) => (
@@ -186,7 +192,7 @@ export function MessageImageAction(
   return (
     <Show when={scope()} keyed>
       {(_scope) => {
-        const presentation = createMessageImagePresentation(props);
+        const presentation = createOwnedMessageImage(props);
         const action = createMemo<MessageMediaAction>(() => {
           const { actions, state, reason, previewUrl } = presentation.model();
           return {

@@ -1,5 +1,4 @@
 import {
-  untrack,
   action as nativeAction,
   affects,
   createMemo,
@@ -14,6 +13,7 @@ import {
 } from "solid-js";
 import { Icon } from "../../../components/solid/icon.tsx";
 import { LazyViewError } from "../../../components/solid/lazy-view-error.tsx";
+import { createMenuControlRef } from "../../../components/solid/menu-machine.ts";
 import type { MenuControls } from "../../../components/solid/menu.tsx";
 import { createTextOverflow } from "../../../components/solid/text-overflow.ts";
 import { registerGitHubEnglish } from "../../../i18n/locales/en-github.ts";
@@ -229,8 +229,8 @@ export function GitHubPublicationAction(props: {
   controls?: MenuControls;
 }) {
   const operation = createPublicationAction(() => props.publication);
-  const publishedLinkRef = untrack(() => props.controls?.ref());
-  const dismissRef = untrack(() => props.controls?.ref());
+  const publishedLinkRef = createMenuControlRef(() => props.controls);
+  const dismissRef = createMenuControlRef(() => props.controls);
   const published = () => {
     const result = props.publication.result;
     return result?.status === "published" ? result : undefined;
@@ -309,7 +309,7 @@ function PublicationButton(props: {
   publishLabel?: string;
   pendingLabel?: string;
 }) {
-  const controlRef = untrack(() => props.controls?.ref());
+  const controlRef = createMenuControlRef(() => props.controls);
   const operation = createPublicationAction(() => props.publication);
   const action = createMemo(() => {
     const publication = props.publication;
@@ -416,7 +416,7 @@ function PublicationRefresh(props: {
   hideTooltip?: boolean;
   controls?: MenuControls;
 }) {
-  const controlRef = untrack(() => props.controls?.ref());
+  const controlRef = createMenuControlRef(() => props.controls);
   const operation = createPublicationAction(() => props.publication);
   return (
     <Errored fallback={operation.error}>
@@ -450,7 +450,7 @@ function PublicationEffect(props: {
   effect: NonNullable<GitHubPublicationView["result"]>["effect"];
   controls?: MenuControls;
 }) {
-  const linkRef = untrack(() => props.controls?.ref());
+  const linkRef = createMenuControlRef(() => props.controls);
   return (
     <Show when={props.effect}>
       {(effect) => (
@@ -554,8 +554,8 @@ export function GitHubPublicationDetails(props: {
   menuControls?: boolean;
   controls?: MenuControls;
 }) {
-  const statusRef = untrack(() => props.controls?.ref());
-  const snapshotRef = untrack(() => props.controls?.ref());
+  const statusRef = createMenuControlRef(() => props.controls);
+  const snapshotRef = createMenuControlRef(() => props.controls);
   const busy = () => props.publication.activity !== null;
   const personalUnavailable = () =>
     publicationButtonSelection(props.publication)?.source === "personal" &&

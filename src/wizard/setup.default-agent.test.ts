@@ -65,6 +65,7 @@ vi.mock("./setup.workspace.js", () => ({
   }),
 }));
 
+// mock-isolation: exercise wizard routing without reading local secret configuration.
 vi.mock("./setup.secret-input.js", () => ({
   resolveSetupSecretInputString: vi.fn(async () => undefined),
   resolveSetupProbeSecret: vi.fn(async ({ fallback }: { fallback?: string }) => fallback),

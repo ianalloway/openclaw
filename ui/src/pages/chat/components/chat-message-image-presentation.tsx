@@ -1,4 +1,4 @@
-import { createMemo, onCleanup, refresh, useContext } from "solid-js";
+import { createMemo, refresh, useContext } from "solid-js";
 import { isInlineImageSource } from "../../../lib/chat/message-extract.ts";
 import { chatImageDisplayKey, isChatThumbnail } from "../../../lib/chat/row-display-facts.ts";
 import { t } from "../../../lib/reactive/i18n.ts";
@@ -537,7 +537,7 @@ export function createMessageImagePresentation(props: MessageImageProps) {
   });
   const disconnect = useContext(TranscriptMediaDisconnect);
   disconnect?.add(retireHandoff);
-  onCleanup(() => {
+  const dispose = () => {
     disconnect?.delete(retireHandoff);
     active = false;
     if (thumbnail) {
@@ -566,6 +566,6 @@ export function createMessageImagePresentation(props: MessageImageProps) {
     pendingPreview = undefined;
     imageKey = Symbol("image-presentation");
     releaseChatMediaResourceOwner(refreshImage);
-  });
-  return { model, observeFrame, admit, renderPreviewElement };
+  };
+  return { model, observeFrame, admit, renderPreviewElement, dispose };
 }

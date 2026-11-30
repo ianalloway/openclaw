@@ -17,20 +17,22 @@ export type { MenuNavigationOptions } from "./menu-runtime.ts";
 export type MenuControls = {
   readonly elements: ReadonlySet<HTMLElement>;
   ref(this: void): (element: HTMLElement) => void;
+  register(element: HTMLElement): () => void;
 };
 
 /** One tree's controls or items, registered by their rendering owners. */
 export function createMenuControls(): MenuControls {
   const elements = new Set<HTMLElement>();
-  return {
-    elements,
-    ref() {
-      return elementRef((element: HTMLElement) => {
-        elements.add(element);
-        return () => elements.delete(element);
-      });
-    },
+  const register = (element: HTMLElement) => {
+    elements.add(element);
+    return () => elements.delete(element);
   };
+  return { elements, register, ref: () => elementRef(register) };
+}
+
+/** Bind at DOM mount, where the rendering owner supplies the current menu. */
+export function createMenuControlRef(controls: () => MenuControls | undefined) {
+  return elementRef((element: HTMLElement) => controls()?.register(element));
 }
 
 export type MenuBinding = {

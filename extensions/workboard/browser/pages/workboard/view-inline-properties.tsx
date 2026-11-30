@@ -398,17 +398,15 @@ export function InlineText(props: InlineTextProps) {
     }
     editing = true;
     publish();
-    queueMicrotask(() =>
-      untrack(() => {
-        if (!host.isConnected || !editing) {
-          return;
-        }
-        if (props.field === "labels") {
-          popover?.showPopover();
-        }
-        editorInput?.focus();
-      }),
-    );
+    queueMicrotask(() => {
+      if (!host.isConnected || !editing) {
+        return;
+      }
+      if (props.field === "labels") {
+        popover?.showPopover();
+      }
+      editorInput?.focus();
+    });
   };
   createEffect(
     () => props.card.id,

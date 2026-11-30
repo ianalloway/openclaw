@@ -277,30 +277,26 @@ export function PickerContent<Option extends PickerOption>(props: {
       props.params.searchable === "always" ||
         Boolean(props.params.searchable && (props.params.groupBy || options().length > 8)),
     );
-    queueMicrotask(() =>
-      untrack(() => {
-        if (!props.host.isConnected) {
-          return;
-        }
-        if (!initialSheet) {
-          anchor.update(trigger, resolvePlacement(props.params.placement, props.params.variant));
-        }
-        if (!overlay.request(true, focus ? (last ? "last" : "first") : "none")) {
-          return;
-        }
-        if (initialKey) {
-          queueMicrotask(() =>
-            untrack(() => {
-              if (searching()) {
-                setQuery(initialKey);
-              } else {
-                menu.typeahead(initialKey);
-              }
-            }),
-          );
-        }
-      }),
-    );
+    queueMicrotask(() => {
+      if (!props.host.isConnected) {
+        return;
+      }
+      if (!initialSheet) {
+        anchor.update(trigger, resolvePlacement(props.params.placement, props.params.variant));
+      }
+      if (!overlay.request(true, focus ? (last ? "last" : "first") : "none")) {
+        return;
+      }
+      if (initialKey) {
+        queueMicrotask(() => {
+          if (searching()) {
+            setQuery(initialKey);
+          } else {
+            menu.typeahead(initialKey);
+          }
+        });
+      }
+    });
   }
 
   function scrollFade() {

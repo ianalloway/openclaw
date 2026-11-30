@@ -156,7 +156,7 @@ function renderCatalogHostGroup(
         handleContextMenuEvent(
           event,
           event instanceof KeyboardEvent ? (controls.catalogMenu ?? null) : null,
-          (trigger, x, y) => untrack(() => openMenu(x, y, trigger ?? undefined)),
+          (trigger, x, y) => openMenu(x, y, trigger ?? undefined),
         );
       const marqueeLabel = (
         <Show

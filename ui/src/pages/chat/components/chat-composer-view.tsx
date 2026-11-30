@@ -264,7 +264,9 @@ export function renderChatComposerView(
             </Show>
           </div>
           <ComposerQuestionDock panel={context().questionPanelProps} />
-          {props.disabledBanner?.kind === "above-composer" ? disabledBanner : undefined}
+          {props.disabledBanner?.kind === "above-composer" ? (
+            <ChatLazyBoundary>{disabledBanner}</ChatLazyBoundary>
+          ) : undefined}
           <regions.ComposerProgress composer={props} shown={context().showComposerProgress} />{" "}
           <Show when={!props.mobileComposer}>
             <regions.ComposerQueue composer={props} showAbortableUi={context().showAbortableUi} />
@@ -632,5 +634,9 @@ export function renderChatComposerView(
       )}
     </div>
   );
-  return <ChatLazyBoundary>{composer()}</ChatLazyBoundary>;
+  return (
+    <Show when={props.disabledBanner?.kind === "composer-replacement"} fallback={composer()}>
+      <ChatLazyBoundary>{composer()}</ChatLazyBoundary>
+    </Show>
+  );
 }

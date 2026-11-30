@@ -94,13 +94,11 @@ function renderSidebarAttentionContent(props: SidebarAttentionProps, host: HTMLE
     setOverflowBelow(false);
     panelTrigger = null;
     if (trigger) {
-      queueMicrotask(() =>
-        untrack(() => {
-          if (!disposed && generation === panelGeneration && scope === routeScope()) {
-            trigger.focus();
-          }
-        }),
-      );
+      queueMicrotask(() => {
+        if (!disposed && generation === panelGeneration && scope === routeScope()) {
+          trigger.focus();
+        }
+      });
     }
   }
   const syncOverflowCue = (element: HTMLElement) => {
@@ -157,27 +155,23 @@ function renderSidebarAttentionContent(props: SidebarAttentionProps, host: HTMLE
     );
     setSelectedTab("all");
     setPanelOpen(true);
-    queueMicrotask(() =>
-      untrack(() => {
-        if (!disposed && generation === panelGeneration && scope === routeScope()) {
-          list?.focus();
-        }
-      }),
-    );
+    queueMicrotask(() => {
+      if (!disposed && generation === panelGeneration && scope === routeScope()) {
+        list?.focus();
+      }
+    });
   }
   function selectTab(tab: IssueTab) {
     setSelectedTab(tab);
-    queueMicrotask(() =>
-      untrack(() => {
-        if (disposed || !panelOpen() || selectedTab() !== tab) {
-          return;
-        }
-        if (list) {
-          list.scrollTop = 0;
-          syncOverflowCue(list);
-        }
-      }),
-    );
+    queueMicrotask(() => {
+      if (disposed || !panelOpen() || selectedTab() !== tab) {
+        return;
+      }
+      if (list) {
+        list.scrollTop = 0;
+        syncOverflowCue(list);
+      }
+    });
   }
   async function open(item: SidebarAttentionItem) {
     closePanel(false);

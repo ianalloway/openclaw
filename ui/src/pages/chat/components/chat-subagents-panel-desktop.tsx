@@ -1,5 +1,5 @@
 import type { JSX } from "@solidjs/web";
-import { untrack, For, Show, createMemo, createStore, createUniqueId, onSettled } from "solid-js";
+import { For, Show, createMemo, createStore, createUniqueId, onSettled } from "solid-js";
 import { Icon } from "../../../components/solid/icon.tsx";
 import { PanelEmptyState } from "../../../components/solid/panel-empty-state.tsx";
 import { PanelLoadingSkeleton } from "../../../components/solid/panel-loading-skeleton.tsx";
@@ -74,7 +74,7 @@ function DesktopRow(props: {
   renderElapsed: ChatSubagentsPanelDesktopProps["renderElapsed"];
   registerOpen: (key: string, button: HTMLButtonElement) => () => void;
 }) {
-  const stop = untrack(() => props.createStop(() => props.row));
+  const stop = createMemo(() => props.createStop(() => props.row));
   const name = () => resolveSessionDisplayName(props.row.session.key, props.row.session);
   const group = () => groupFor(props.row);
   const ended = () => endedWithoutFinishing(props.row.session);
@@ -95,7 +95,7 @@ function DesktopRow(props: {
       .filter(Boolean)
       .join(" · ");
   const stopLabel = () =>
-    stop.stopping()
+    stop().stopping()
       ? t("chat.subagentsPanel.stopping")
       : t("chat.subagentsPanel.stop", { name: name() });
   return (
@@ -162,12 +162,12 @@ function DesktopRow(props: {
           type="button"
           aria-label={stopLabel()}
           title={props.row.stopAccess.allowed ? stopLabel() : props.row.stopAccess.reason}
-          disabled={stop.stopping() || !props.row.canStop}
-          onClick={() => void stop.stop()}
+          disabled={stop().stopping() || !props.row.canStop}
+          onClick={() => void stop().stop()}
         >
           <Icon name="stop" />
           <span>
-            {stop.stopping() ? t("chat.subagentsPanel.stopping") : t("chat.runControls.stop")}
+            {stop().stopping() ? t("chat.subagentsPanel.stopping") : t("chat.runControls.stop")}
           </span>
         </button>
       </Show>

@@ -629,6 +629,7 @@ export function ChatSessionSharingContent(inputs: ChatSessionSharingContentProps
       return inputs.controls.elements;
     },
     ref: () => inputs.controls.ref(),
+    register: (element) => inputs.controls.register(element),
   };
   const sharing = useDesktopSharing(
     merge(() => inputs.sharing),
